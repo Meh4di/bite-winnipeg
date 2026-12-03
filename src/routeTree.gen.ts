@@ -16,7 +16,9 @@ import { Route as BusinessRouteImport } from './routes/business'
 import { Route as CheckoutRouteImport } from './routes/checkout'
 import { Route as ForRestaurantsRouteImport } from './routes/for-restaurants'
 import { Route as OwnerRouteImport } from './routes/owner'
+import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
+import { Route as TermsRouteImport } from './routes/terms'
 import { Route as TabsIndexRouteImport } from './routes/_tabs.index'
 import { Route as TabsBestRouteImport } from './routes/_tabs.best'
 import { Route as TabsCrawlsRouteImport } from './routes/_tabs.crawls'
@@ -82,9 +84,19 @@ const OwnerRoute = OwnerRouteImport.update({
   path: '/owner',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PrivacyRoute = PrivacyRouteImport.update({
+  id: '/privacy',
+  path: '/privacy',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ResetPasswordRoute = ResetPasswordRouteImport.update({
   id: '/reset-password',
   path: '/reset-password',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TermsRoute = TermsRouteImport.update({
+  id: '/terms',
+  path: '/terms',
   getParentRoute: () => rootRouteImport,
 } as any)
 const TabsIndexRoute = TabsIndexRouteImport.update({
@@ -246,7 +258,9 @@ export interface FileRoutesByFullPath {
   '/checkout': typeof CheckoutRoute
   '/for-restaurants': typeof ForRestaurantsRoute
   '/owner': typeof OwnerRouteWithChildren
+  '/privacy': typeof PrivacyRoute
   '/reset-password': typeof ResetPasswordRoute
+  '/terms': typeof TermsRoute
   '/best': typeof TabsBestRoute
   '/crawls': typeof TabsCrawlsRoute
   '/decide': typeof TabsDecideRoute
@@ -283,7 +297,9 @@ export interface FileRoutesByTo {
   '/business': typeof BusinessRoute
   '/checkout': typeof CheckoutRoute
   '/for-restaurants': typeof ForRestaurantsRoute
+  '/privacy': typeof PrivacyRoute
   '/reset-password': typeof ResetPasswordRoute
+  '/terms': typeof TermsRoute
   '/best': typeof TabsBestRoute
   '/crawls': typeof TabsCrawlsRoute
   '/decide': typeof TabsDecideRoute
@@ -324,7 +340,9 @@ export interface FileRoutesById {
   '/checkout': typeof CheckoutRoute
   '/for-restaurants': typeof ForRestaurantsRoute
   '/owner': typeof OwnerRouteWithChildren
+  '/privacy': typeof PrivacyRoute
   '/reset-password': typeof ResetPasswordRoute
+  '/terms': typeof TermsRoute
   '/_tabs/best': typeof TabsBestRoute
   '/_tabs/crawls': typeof TabsCrawlsRoute
   '/_tabs/decide': typeof TabsDecideRoute
@@ -366,7 +384,9 @@ export interface FileRouteTypes {
     | '/checkout'
     | '/for-restaurants'
     | '/owner'
+    | '/privacy'
     | '/reset-password'
+    | '/terms'
     | '/best'
     | '/crawls'
     | '/decide'
@@ -403,7 +423,9 @@ export interface FileRouteTypes {
     | '/business'
     | '/checkout'
     | '/for-restaurants'
+    | '/privacy'
     | '/reset-password'
+    | '/terms'
     | '/best'
     | '/crawls'
     | '/decide'
@@ -443,7 +465,9 @@ export interface FileRouteTypes {
     | '/checkout'
     | '/for-restaurants'
     | '/owner'
+    | '/privacy'
     | '/reset-password'
+    | '/terms'
     | '/_tabs/best'
     | '/_tabs/crawls'
     | '/_tabs/decide'
@@ -484,7 +508,9 @@ export interface RootRouteChildren {
   CheckoutRoute: typeof CheckoutRoute
   ForRestaurantsRoute: typeof ForRestaurantsRoute
   OwnerRoute: typeof OwnerRouteWithChildren
+  PrivacyRoute: typeof PrivacyRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
+  TermsRoute: typeof TermsRoute
   ClaimIdRoute: typeof ClaimIdRoute
   OrdersIdRoute: typeof OrdersIdRoute
   RSlugRoute: typeof RSlugRoute
@@ -542,11 +568,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof OwnerRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/privacy': {
+      id: '/privacy'
+      path: '/privacy'
+      fullPath: '/privacy'
+      preLoaderRoute: typeof PrivacyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/reset-password': {
       id: '/reset-password'
       path: '/reset-password'
       fullPath: '/reset-password'
       preLoaderRoute: typeof ResetPasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/terms': {
+      id: '/terms'
+      path: '/terms'
+      fullPath: '/terms'
+      preLoaderRoute: typeof TermsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_tabs/': {
@@ -838,7 +878,9 @@ const rootRouteChildren: RootRouteChildren = {
   CheckoutRoute: CheckoutRoute,
   ForRestaurantsRoute: ForRestaurantsRoute,
   OwnerRoute: OwnerRouteWithChildren,
+  PrivacyRoute: PrivacyRoute,
   ResetPasswordRoute: ResetPasswordRoute,
+  TermsRoute: TermsRoute,
   ClaimIdRoute: ClaimIdRoute,
   OrdersIdRoute: OrdersIdRoute,
   RSlugRoute: RSlugRoute,

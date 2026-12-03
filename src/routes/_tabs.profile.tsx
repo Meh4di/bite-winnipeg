@@ -4,6 +4,7 @@ import { ChevronRight, LogOut, ShieldCheck, Store } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/lib/auth";
 import { Button } from "@/components/ui/button";
+import { toast } from "sonner";
 import { emojiFor } from "@/lib/bite";
 import { OrderHistory } from "@/components/bite/OrderHistory";
 import { SocialSettings } from "@/components/bite/Social";
@@ -182,7 +183,81 @@ function Profile() {
       <Button variant="outline" size="xl" className="mt-8 w-full shadow-none" onClick={signOut}>
         <LogOut className="size-5" /> Log out
       </Button>
+
+      <DeleteAccount onDeleted={signOut} />
+
+      <p className="mt-6 flex justify-center gap-5 pb-4 text-sm font-semibold text-muted-foreground">
+        <Link to="/privacy">Privacy</Link>
+        <Link to="/terms">Terms</Link>
+      </p>
     </div>
+  );
+}
+
+function DeleteAccount({ onDeleted }: { onDeleted: () => Promise<void> }) {
+  const [open, setOpen] = useState(false);
+  const [typed, setTyped] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const run = async () => {
+    setBusy(true);
+    setError(null);
+    const { error } = await supabase.rpc("delete_my_account");
+    if (error) {
+      setBusy(false);
+      setError(error.message);
+      return;
+    }
+    toast.success("Your account was deleted");
+    await onDeleted();
+  };
+  if (!open)
+    return (
+      <button
+        onClick={() => setOpen(true)}
+        className="mt-4 w-full py-2 text-sm font-semibold text-destructive"
+      >
+        Delete account
+      </button>
+    );
+  return (
+    <section className="mt-4 rounded-3xl border-2 border-destructive/40 bg-card p-5">
+      <h2 className="text-lg font-extrabold">Delete your account?</h2>
+      <p className="mt-1 text-sm text-muted-foreground">
+        This removes your profile, friends, activity, reviews, stamps, rewards, votes, deal sign-ups
+        and event RSVPs for good. Restaurants keep past orders for their records, without your name.
+        You can't undo this.
+      </p>
+      <input
+        value={typed}
+        onChange={(e) => setTyped(e.target.value)}
+        placeholder="Type DELETE to confirm"
+        autoCapitalize="characters"
+        className="mt-3 h-11 w-full rounded-2xl border bg-background px-3 text-sm"
+      />
+      {error && <p className="mt-2 text-sm font-semibold text-destructive">{error}</p>}
+      <div className="mt-3 flex gap-2">
+        <Button
+          variant="outline"
+          className="flex-1"
+          onClick={() => {
+            setOpen(false);
+            setTyped("");
+            setError(null);
+          }}
+        >
+          Keep it
+        </Button>
+        <Button
+          variant="destructive"
+          className="flex-1"
+          disabled={typed.trim().toUpperCase() !== "DELETE" || busy}
+          onClick={run}
+        >
+          {busy ? "Deleting…" : "Delete forever"}
+        </Button>
+      </div>
+    </section>
   );
 }
 

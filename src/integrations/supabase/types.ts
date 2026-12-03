@@ -2183,6 +2183,11 @@ export type Database = {
           votes: number
         }[]
       }
+      admin_remove_demo_data: {
+        Args: never
+        Returns: { how_many: number; removed: string }[]
+      }
+      delete_my_account: { Args: never; Returns: undefined }
       owns_restaurant: { Args: { _restaurant_id: string }; Returns: boolean }
       pledge_unlocked: { Args: { _pledge: string }; Returns: boolean }
       redeem_reward: {

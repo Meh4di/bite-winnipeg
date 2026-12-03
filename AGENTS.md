@@ -100,3 +100,8 @@
 - Broken images are hidden app-wide (`img.img-broken`, capture listener in `__root`).
 - Unclaimed restaurant pages: colourful category header, no separate Follow button ("Get them on Bity" follows).
 - Data fixes: Falafel Place category → World; A l'Épi de Blé pin moved to 1757 Main St (geocoder had put it downtown).
+
+## Launch blockers (migration 0019)
+- `/privacy` and `/terms` (shared `LegalPage`), linked from sign-up, Profile and /for-restaurants. `CONTACT_EMAIL` in `src/lib/legal.ts` is empty until the founder picks a support address; have a lawyer review before launch.
+- `delete_my_account()`: deletes the user's data and auth user via `_purge_user` (not callable by clients). Orders are kept for restaurants but moved to user id `00000000-0000-0000-0000-000000000000`. Blocked while the user owns a restaurant. UI: Profile > Delete account (type DELETE).
+- `admin_remove_demo_data()`: admin-only; removes `is_sample` events and restaurants (cascades their menus/deals/orders) and demo users `…de01–de06`. UI: /admin > Launch cleanup (type REMOVE). New tables with user data must be added to `_purge_user`.

@@ -134,6 +134,13 @@
       "when": 1795449599966,
       "tag": "0018_scope_public_reads_to_visible_spots",
       "breakpoints": true
+    },
+    {
+      "idx": 19,
+      "version": "7",
+      "when": 1796340000000,
+      "tag": "0019_delete_account_demo_cleanup",
+      "breakpoints": true
     }
   ]
 }

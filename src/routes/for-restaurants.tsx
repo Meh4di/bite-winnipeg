@@ -228,6 +228,10 @@ function ForRestaurants() {
       </section>
 
       <div className="px-5 pt-8">{cta}</div>
+      <p className="mt-6 flex justify-center gap-5 text-sm font-semibold text-muted-foreground">
+        <Link to="/terms">Terms</Link>
+        <Link to="/privacy">Privacy</Link>
+      </p>
     </div>
   );
 }

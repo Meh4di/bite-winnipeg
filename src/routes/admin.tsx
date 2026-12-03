@@ -90,6 +90,7 @@ function Admin() {
       <EventQueue />
       <MapPinFinder />
       <ListingReports />
+      <DemoCleanup />
     </div>
   );
 }
@@ -175,6 +176,57 @@ function MapPinFinder() {
       <p className="mt-2 text-[11px] text-muted-foreground">
         Locations from OpenStreetMap. Takes about a second per spot.
       </p>
+    </section>
+  );
+}
+
+function DemoCleanup() {
+  const qc = useQueryClient();
+  const [typed, setTyped] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [done, setDone] = useState<{ removed: string; how_many: number }[] | null>(null);
+  const run = async () => {
+    setBusy(true);
+    const { data, error } = await supabase.rpc("admin_remove_demo_data");
+    setBusy(false);
+    if (error) {
+      toast.error(error.message);
+      return;
+    }
+    setDone(data ?? []);
+    setTyped("");
+    qc.invalidateQueries();
+    toast.success("Demo data removed");
+  };
+  return (
+    <section className="mt-10 rounded-3xl border-2 border-destructive/40 p-5">
+      <h2 className="text-2xl font-extrabold">Launch cleanup</h2>
+      <p className="mt-1 text-sm text-muted-foreground">
+        Removes the made-up sample restaurants, sample events, demo people and everything attached
+        to them (their deals, crews, tables, posts and orders). Real listings and real people are
+        kept. This can't be undone.
+      </p>
+      {done ? (
+        <ul className="mt-3 space-y-1 text-sm">
+          {done.map((d) => (
+            <li key={d.removed}>
+              <b>{d.how_many}</b> {d.removed}
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <div className="mt-3 flex gap-2">
+          <input
+            value={typed}
+            onChange={(e) => setTyped(e.target.value)}
+            placeholder="Type REMOVE to confirm"
+            className="h-11 min-w-0 flex-1 rounded-2xl border bg-card px-3 text-sm"
+          />
+          <Button variant="destructive" disabled={typed !== "REMOVE" || busy} onClick={run}>
+            {busy ? "Removing…" : "Remove demo data"}
+          </Button>
+        </div>
+      )}
     </section>
   );
 }

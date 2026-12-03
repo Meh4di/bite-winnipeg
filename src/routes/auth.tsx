@@ -1,4 +1,4 @@
-import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
@@ -291,6 +291,19 @@ function AuthPage() {
           <Button type="submit" size="xl" className="w-full" disabled={busy}>
             {busy ? "One sec…" : mode === "signin" ? "Sign in" : "Create account"}
           </Button>
+          {mode === "signup" && (
+            <p className="text-center text-xs text-muted-foreground">
+              By creating an account you agree to our{" "}
+              <Link to="/terms" className="font-semibold underline">
+                Terms
+              </Link>{" "}
+              and{" "}
+              <Link to="/privacy" className="font-semibold underline">
+                Privacy policy
+              </Link>
+              .
+            </p>
+          )}
         </form>
       )}
 
