@@ -11,7 +11,7 @@
 
 ## Working on this repo (Claude Code, Codex, Lovable)
 - Three tools edit this repo: Lovable (syncs with `main`), Claude Code and Codex. Only one should work on a change at a time. For anything bigger than a small fix, work on a branch and merge to `main` when it builds.
-- Run locally: `bun install`, then `bun run dev` (http://localhost:5173). Before committing: `npx tsc --noEmit`, `bun run lint`, `bun run build`.
+- Run locally: `bun install`, then `bun run dev` (open the local address it prints). Before committing: `npx tsc --noEmit`, `bun run lint`, `bun run build`.
 - `.env` holds only the public Supabase URL and publishable key. Never commit secret keys (Stripe secret, service role) anywhere; secrets go in Lovable's settings.
 - Database: Lovable Cloud (Supabase). Schema changes are new files in `drizzle/migrations/00NN_name.sql`, applied to the live database and recorded in `drizzle.__drizzle_migrations` (sha256 of the file) plus a journal entry and snapshot copy in `drizzle/migrations/meta/`. Test security rules first inside a transaction that ends in `RAISE EXCEPTION` so it rolls back. After changing the schema, update `src/integrations/supabase/types.ts`.
 - Lovable's free plan limits database actions from outside tools (a cap that resets after a while); batch SQL into few calls.
