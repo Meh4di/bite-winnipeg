@@ -1,0 +1,20 @@
+name: ✨ Feature or improvement
+description: An idea or change for Bity
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: why
+    attributes:
+      label: Who is it for and why?
+      description: Customers, restaurant owners, or admins. What problem does it solve?
+    validations: { required: true }
+  - type: textarea
+    id: what
+    attributes:
+      label: What should it do?
+    validations: { required: true }
+  - type: textarea
+    id: done
+    attributes:
+      label: Done when…
+      description: How we'll know it works.

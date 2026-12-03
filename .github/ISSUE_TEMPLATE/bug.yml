@@ -1,0 +1,26 @@
+name: 🐞 Bug
+description: Something is broken or wrong in Bity
+labels: ["bug"]
+body:
+  - type: dropdown
+    id: area
+    attributes:
+      label: Where?
+      options: [Customer app, Bity Business (owners), Map, Events, Admin, Sign-in / accounts, Other]
+    validations: { required: true }
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What you did, what you expected, what you saw. Screenshots help a lot.
+    validations: { required: true }
+  - type: input
+    id: device
+    attributes:
+      label: Phone / browser
+      placeholder: iPhone 15, Safari
+  - type: dropdown
+    id: severity
+    attributes:
+      label: How bad?
+      options: [Blocks people (can't sign in, order, pay), Annoying but there's a way around it, Small / cosmetic]
